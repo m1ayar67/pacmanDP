@@ -280,24 +280,14 @@ for (Ghost ghost : ghosts) {
     }
 
     public void draw(Graphics g) {
-    gameObjects.draw(g); // Composite: يرسم عناصر اللعبة
+    gameObjects.draw(g); 
 
     g.setFont(new Font("Arial", Font.PLAIN, 20));
     g.setColor(Color.WHITE);
 
-    if (state instanceof  GameOverState) {
-        g.setColor(Color.red);
-        g.setFont(new Font("Arial",Font.BOLD,30));
-        
-        String message= "GAME OVER";
-    int x = (width - g.getFontMetrics().stringWidth(message)) / 2;
-    int y = height / 2;
-
-    g.drawString(message, x, y);
-    } else {
         g.drawString("x" + lives + " Score: " + score,
                      tileSize / 2 + 2, tileSize / 2 + 2);
-    }
+    
 }
 
     void move() {
